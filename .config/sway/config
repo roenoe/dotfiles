@@ -25,6 +25,7 @@ bindgesture {
 
 input * {
   xkb_layout "no"
+  xkb_variant "nodeadkeys"
   repeat_rate 50
   repeat_delay 300
 }

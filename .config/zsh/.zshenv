@@ -1,0 +1,1 @@
+/home/roenoe/.zshenv

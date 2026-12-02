@@ -15,6 +15,12 @@ export PATH=$PATH:$HOME/.local/bin/
 # Set term for ssh not to complain
 export TERM=xterm-256color
 
+# use the forwarded/inherited agent if it works, else fall back to local agent
+local_sock=/run/user/$UID/ssh-agent.socket
+if [[ ! -S $SSH_AUTH_SOCK && -S $local_sock ]]; then
+  export SSH_AUTH_SOCK=$local_sock
+fi
+
 # Set hostname and machinahostname
 if [[ -f "/etc/machinahostname" ]]
 then

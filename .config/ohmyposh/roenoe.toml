@@ -84,8 +84,9 @@ enable_cursor_positioning = true  # if you have issues with your prompt taking a
 # git segment
   [[blocks.segments]]
     type = 'git'
-    style = 'powerline'
-    powerline_symbol = ''
+    style = 'diamond'
+    leading_diamond = '<transparent,p:background></>'  # mimic a block boundary
+    trailing_diamond = ''
     background = 'p:background'
     foreground = 'p:magenta'
     template = ' {{ .HEAD }}<p:lightMagenta>{{ if or (.Working.Changed) (.Staging.Changed) }}*{{ end }} {{if .BranchStatus }} {{ .BranchStatus }} {{ end }}</>'

@@ -13,6 +13,9 @@ bindkey "^[[1;5C" forward-word
 bindkey "^[[1;5D" backward-word
 bindkey "^[[3~" delete-char
 
+# Ctrl + u bash parity: kill from cursor to start of line (zsh default kills the whole line)
+bindkey "^U" backward-kill-line
+
 # Esc + backspace bash parity
 backward-kill-dir () {
     local WORDCHARS=${${${WORDCHARS/\/}/./}/=}

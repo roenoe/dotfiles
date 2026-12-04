@@ -1,10 +1,37 @@
 console_title_template = '{{ if .Root }} root@{{ end }}{{ .Env.MACHINAHOSTNAME }} {{ .PWD }}'
 final_space = true
 version = 3
+enable_cursor_positioning = true  # if you have issues with your prompt taking a while to start, disable this
 
 # palette for everyone except root
 [palette]
+  black = '#000000'
+  red = 'red'
+  green = 'green'
+  yellow = 'yellow'
+  blue = 'blue'
+  magenta = 'magenta'
+  lightMagenta = 'lightMagenta'
+  cyan = 'cyan'
+  white = '#eeeeee'
   background = '#3c3836'
+
+# check for whether root is present
+[palettes]
+  template = '{{ if .Root }}root{{end}}'
+
+# palette for root
+  [palettes.list.root]
+    background = 'red'
+    black = '#000000'
+    red = '#000000'
+    green = '#000000'
+    yellow = '#000000'
+    blue = '#000000'
+    magenta = '#000000'
+    lightMagenta = '#000000'
+    cyan = '#000000'
+    white = '#ffffff'
 
 ###############
 # left blocks #
@@ -21,7 +48,7 @@ version = 3
     style = 'powerline'
     powerline_symbol = ''
     background = 'p:background'
-    foreground = 'lightWhite'
+    foreground = 'p:white'
     template = '{{.Icon}} '
 
 # username@host block
@@ -34,10 +61,10 @@ version = 3
     style = 'powerline'
     powerline_symbol = ''
     background = 'p:background'
-    foreground = 'green'
-    template = ' <lightWhite>{{ if .SSHSession }} {{ end }}{{ if .Root }}</><red>{{ end }}{{ .UserName }}</></><blue>@</>{{ if contains "prod" .Env.MACHINAHOSTNAME }}<red>{{ end }}{{ .Env.MACHINAHOSTNAME }} '
+    foreground = 'p:green'
+    template = ' {{ if .SSHSession }} {{ end }}{{ .UserName }}</><p:blue>@</><p:red>{{ .Env.MACHINAHOSTNAME }} '
 
-# path block
+# path + git block (git must share the block so the path template can read .Segments.Git)
 [[blocks]]
   type = 'prompt'
   alignment = 'left'
@@ -46,48 +73,47 @@ version = 3
     type = 'path'
     style = 'powerline'
     powerline_symbol = ''
-    foreground = 'yellow'
+    foreground = 'p:yellow'
     background = 'p:background'
-    template = ' {{ .Path }}</> '
+    template = ' {{ if and .Segments.Git.RepoName (ne .Segments.Git.RepoName .Path) }}{{ .Segments.Git.RepoName }}{{ trimPrefix .Segments.Git.Dir .PWD }}{{ else }}{{ if not (or (hasPrefix "~" .Path) (hasPrefix "/" .Path)) }}/{{ end }}{{ .Path }}{{ end }}</> '
 
-# path block properties 
+# path block properties
     [blocks.segments.properties]
-      style = 'full'
+      style = 'agnoster_full'
 
-# git block
-[[blocks]]
-  type = 'prompt'
-  alignment = 'left'
-
+# git segment
   [[blocks.segments]]
     type = 'git'
-    style = 'powerline'
-    powerline_symbol = ''
+    style = 'diamond'
+    leading_diamond = '<transparent,p:background></>'  # mimic a block boundary
+    trailing_diamond = ''
     background = 'p:background'
-    foreground = 'magenta'
-    template = ' {{ .HEAD }}<lightMagenta>{{ if or (.Working.Changed) (.Staging.Changed) }}*{{ end }} {{if .BranchStatus }} {{ .BranchStatus }} {{ end }}</>'
+    foreground = 'p:magenta'
+    template = ' {{ .HEAD }}<p:lightMagenta>{{ if or (.Working.Changed) (.Staging.Changed) }}*{{ end }} {{if .BranchStatus }} {{ .BranchStatus }} {{ end }}</>'
 
 # git block properties
     [blocks.segments.properties]
       commit_icon = '@'
       fetch_status = true
 
-# time block 
+# executiontime block (also feeds .Segments.Executiontime to the transient prompt)
 [[blocks]]
   type = 'prompt'
   alignment = 'left'
 
   [[blocks.segments]]
-    type = 'time'
+    type = 'executiontime'
     style = 'powerline'
     powerline_symbol = ''
-    foreground = 'cyan'
+    foreground = 'lightWhite'
     background = 'p:background'
-    template = ' {{ .CurrentDate | date .Format}} '
+    template = ' {{ .FormattedMs }} '
 
-# time block properties
+# only report commands slower than 5s
     [blocks.segments.properties]
-      time_format = '15:04'
+      threshold = 5000
+      style = 'round'
+
 
 ###############
 # right block #
@@ -97,19 +123,19 @@ version = 3
   type = 'rprompt'
   overflow = 'hidden'
 
-# executiontime block
+# time block
   [[blocks.segments]]
-    type = 'executiontime'
+    type = 'time'
     style = 'diamond'
     leading_diamond = ' '
     trailing_diamond = ''
-    foreground = 'yellow'
+    foreground = 'p:cyan'
     background = 'p:background'
-    template = '{{ .FormattedMs }}'
+    template = '{{ .CurrentDate | date .Format}}'
 
-# executiontime properties
+# time block properties
     [blocks.segments.properties]
-      threshold = 5000
+      time_format = '15:04'
 ###############
 # second line #
 ###############
@@ -119,17 +145,17 @@ version = 3
   alignment = 'left'
   newline = true
 
-# Prompt
+# prompt
   [[blocks.segments]]
     type = 'text'
     style = 'plain'
     foreground_templates = ['{{if gt .Code 0}}red{{end}}',]
-    foreground = 'green'
-    template = '{{if contains "prod" .Env.MACHINAHOSTNAME }}<red>{{ .Env.MACHINAHOSTNAME }}</> {{ end }}❯'
+    foreground = 'lightGreen'
+    template = '{{ if contains "prod" .Env.MACHINAHOSTNAME }}<red>{{ .Env.MACHINAHOSTNAME }}</> {{ end }}➜'
 
-# Transient prompt
+# what previous prompts look like
 [transient_prompt]
   background = 'transparent'
-  foreground = 'green' 
+  foreground = 'lightGreen'
   foreground_templates = ['{{if gt .Code 0}}red{{end}}',]
-  template = '❯ '
+  template = '{{ if .Segments.Executiontime.FormattedMs }}<p:yellow>{{ .Segments.Executiontime.FormattedMs }}</> {{ end }}➜ '

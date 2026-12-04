@@ -32,17 +32,17 @@ button {
 
 button:hover {
   background: inherit;
-  color: @orange;
+  color: @lightorange;
 }
 
 #workspaces button.active {
   background-color: rgba(0, 0, 0, 0.3);
-  color: @orange;
+  color: @lightorange;
 }
 
 #workspaces button.focused {
   background-color: rgba(0, 0, 0, 0.3);
-  color: @orange;
+  color: @lightorange;
 }
 
 #workspaces button.urgent {
@@ -54,7 +54,7 @@ button:hover {
 }
 
 #workspaces button.empty:hover {
-  color: @orange;
+  color: @lightorange;
 }
 
 #pulseaudio,

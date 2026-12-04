@@ -4,7 +4,7 @@
 include ~/.config/sway/config.d/variables.conf
 
 ### Options
-focus_follows_mouse yes
+focus_follows_mouse no
 #smart_gaps on
 #smart_borders on
 #mouse_warping container
@@ -25,7 +25,6 @@ bindgesture {
 
 input * {
   xkb_layout "no"
-  xkb_variant "nodeadkeys"
   repeat_rate 50
   repeat_delay 300
 }
@@ -41,7 +40,7 @@ set $blue #83a598
 set $magenta #d3869b
 set $cyan #8ec07c
 set $white #ebdbb2
-set $orange #d65d0e
+set $orange #fe8019
 set $gray #928374
 
 ### Mouse theme
@@ -62,3 +61,7 @@ client.urgent $red $background $foreground $red $red
 # Include other configs in the config.d directory
 include /etc/sway/config.d/*
 include ~/.config/sway/config.d/*.conf
+
+# Per-user overrides, last so they win over everything above.
+# $USER is expanded by sway (wordexp); a missing file is skipped.
+include ~/.config/sway/users/$USER.conf

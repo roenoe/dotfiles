@@ -1,4 +1,4 @@
-# Gruvbox dark — matches sway/waybar/fuzzel (orange accent)
+# Gruvbox dark — matches sway/waybar (light orange accent)
 # Colors are RRGGBBAA
 
 font=Maple Mono Normal NF
@@ -24,7 +24,7 @@ ring-color=504945ff
 text-color=ebdbb2ff
 
 # Typing / backspace highlights
-key-hl-color=d65d0eff
+key-hl-color=fe8019ff
 bs-hl-color=cc241dff
 caps-lock-key-hl-color=fabd2fff
 caps-lock-bs-hl-color=cc241dff

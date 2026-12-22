@@ -1,6 +1,10 @@
 -- Plugin setup (lazy.nvim + kickstart plugins). Only deployed by the desktop role;
 -- loaded from init.lua when present.
 
+-- Line numbers (desktop only; servers get none)
+vim.opt.number = true
+vim.opt.relativenumber = true
+
 -- Don't show the mode, since it's already in the mini.statusline
 vim.opt.showmode = false
 

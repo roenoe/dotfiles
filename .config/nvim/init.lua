@@ -51,10 +51,6 @@ vim.g.have_nerd_font = true
 -- NOTE: You can change these options as you wish!
 --  For more options, you can see `:help option-list`
 
--- Make line numbers default
-vim.opt.number = true
-vim.opt.relativenumber = true
-
 -- Make gg go to start of line
 vim.opt.startofline = true
 
